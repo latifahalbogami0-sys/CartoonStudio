@@ -74,9 +74,17 @@ footer{padding:12px 3px;color:var(--muted);font-size:11px;line-height:1.7}
 </section>
 <footer>نسخة مجانية تجريبية تعمل في المتصفح. تحتاج اتصال إنترنت أول مرة لتحميل مكتبة Three.js من CDN. لا يوجد اشتراك أو مفتاح API. الشخصيات مبنية بأشكال ثلاثية الأبعاد أصلية وبسيطة، وليست نماذج سينمائية جاهزة.</footer>
 </main>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const stage=document.querySelector('#stage');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x9bcfe5); scene.fog=new THREE.Fog(0x9bcfe5,12,26);
