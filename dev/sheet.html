@@ -1,0 +1,9 @@
+<!doctype html><body style="margin:0"><canvas id=c></canvas><script type=module>
+import {drawCharacter} from '/src/engine/rig.ts';import {poseOf,mouthAt} from '/src/engine/anim.ts';import {CAST} from '/src/engine/cast.ts';
+const q=new URLSearchParams(location.search);const c=document.getElementById('c');const W=c.width=1900,H=c.height=+q.get('h')||1000;const x=c.getContext('2d');x.fillStyle='#bfe3ee';x.fillRect(0,0,W,H);
+const em=['neutral','happy','laugh','sad','angry','surprised','thinking','shy'],ge=['idle','explain','point','pointUp','wave','cheer','hips','think','shrug','thumbs'];
+const mode=q.get('m')||'cast';const n=mode=='cast'?CAST.length:mode=='emo'?8:mode=='mouth'?12:10;const who=CAST[+q.get('w')||0];const z=+q.get('z')||1;
+for(let i=0;i<n;i++){x.save();const cols=+q.get('cols')||n,row=Math.floor(i/cols);x.translate(W/cols*(i%cols+.5),(+q.get('y')||960)+row*(+q.get('rh')||0));x.scale(z,z);
+const vis=['X','A','E','I','O','U','M','F','L','S','TH','CH'];
+drawCharacter(x,mode=='cast'?CAST[i]:who,poseOf({t:1.5,seed:'a',emotion:mode=='emo'?em[i]:'happy',prevEmotion:'neutral',emoK:1,gesture:mode=='gest'?ge[i]:'idle',gestK:1,gestT:.6,mouth:mode=='mouth'?mouthAt([{t:0,v:vis[i],a:1}],1):null,energy:.6,yaw:q.has('yaw')?+q.get('yaw'):.25,walk:+q.get('walk')||0,walkT:.3+i*.1}));x.restore()}
+document.title='ok'</script>

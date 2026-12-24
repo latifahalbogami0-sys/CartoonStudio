@@ -1,0 +1,27 @@
+{
+  "name": "cartoon-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/baloo-bhaijaan-2": "^5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "h264-mp4-encoder": "^1.0.12",
+    "mediabunny": "^1.66.8",
+    "onnxruntime-web": "^1.31.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
