@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#18243a">
+<title>استوديو الحكاية ثلاثي الأبعاد</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243550;--text:#f5f7fb;--muted:#b9c6d8;--accent:#8ee3cf;--gold:#ffd37a}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#111a2b,#1c3150);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:16px 16px 10px}h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+main{padding:0 12px 24px;max-width:900px;margin:auto}
+#stage{height:390px;max-height:55vh;min-height:270px;background:linear-gradient(#91c9e8 0%,#d7eff0 65%,#83b58d 65%,#639b78 100%);border:2px solid #ffffff24;border-radius:20px;overflow:hidden;position:relative}
+#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.hint{position:absolute;bottom:10px;right:12px;color:#163047;background:#ffffffc9;padding:6px 10px;border-radius:12px;font-size:11px;pointer-events:none}
+.panel{background:#1b2940eF;border:1px solid #ffffff18;border-radius:16px;padding:13px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input,textarea,select,button{font:inherit;border-radius:11px;border:1px solid #ffffff26;padding:11px;background:#101c30;color:var(--text);width:100%}
+textarea{min-height:78px;resize:vertical;line-height:1.6}
+button{background:var(--panel2);font-weight:700;cursor:pointer}
+button.primary{background:var(--accent);color:#10283a;border:0}
+button.gold{background:var(--gold);color:#34250b;border:0}
+button:active{transform:scale(.98)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+small,.note{color:var(--muted);font-size:12px;line-height:1.6}
+#status{font-size:12px;color:var(--accent);margin-top:8px;min-height:18px}
+#dialogue{font-size:15px;line-height:1.8;color:#fff;white-space:pre-wrap}
+footer{padding:12px 3px;color:var(--muted);font-size:11px;line-height:1.7}
+@media(min-width:700px){#stage{height:500px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>🎬 استوديو الحكاية ثلاثي الأبعاد</h1><p>اصنعي مشهدًا كرتونيًا بشخصيات بشرية وحوار عربي — مباشرة من Safari.</p></header>
+<main>
+<section id="stage"><div class="hint">اسحبي بإصبعك لتدوير المشهد • قرّبي بإصبعين</div></section>
+<section class="panel">
+ <div class="row">
+  <div><label for="girlName">اسم الشخصية الأولى</label><input id="girlName" value="ليان" maxlength="18"></div>
+  <div><label for="boyName">اسم الشخصية الثانية</label><input id="boyName" value="سامي" maxlength="18"></div>
+ </div>
+ <div class="row" style="margin-top:10px">
+  <div><label for="place">خلفية المشهد</label><select id="place"><option value="garden">حديقة</option><option value="classroom">فصل دراسي</option><option value="space">فضاء</option></select></div>
+  <div><label for="mood">الحركة</label><select id="mood"><option value="talk">يتحدثان</option><option value="wave">يلوحان</option><option value="dance">يرقصان</option></select></div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="apply">تحديث الشخصيات</button>
+  <button id="animate">تشغيل الحركة</button>
+  <button id="pause">إيقاف الحركة</button>
+  <button class="gold" id="speak">تجربة الصوت العربي</button>
+ </div>
+ <div id="status" role="status">جاهز. اضغطي «تجربة الصوت العربي» للسماح للمتصفح بتشغيل الصوت.</div>
+</section>
+<section class="panel">
+ <label for="script">اكتبي الحوار أو النص التعليمي</label>
+ <textarea id="script">ليان: مرحبًا يا سامي! هل تعرف لماذا نغسل أيدينا؟
+سامي: نعم، حتى نتخلص من الجراثيم ونحافظ على صحتنا.
+ليان: أحسنت! النظافة عادة جميلة ومفيدة.</textarea>
+ <div class="row" style="margin-top:8px">
+  <div><label for="voice">الصوت العربي</label><select id="voice"><option value="auto">اختيار صوت عربي تلقائيًا</option></select></div>
+  <div><label for="speed">سرعة الكلام</label><select id="speed"><option value="0.85">هادئة</option><option value="1" selected>طبيعية</option><option value="1.15">سريعة</option></select></div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="read">تشغيل الحوار كاملًا</button>
+  <button id="stopVoice">إيقاف الصوت</button>
+ </div>
+ <p class="note">الأصوات تأتي من أصوات iPhone/ iOS المثبتة على جهازك، لذلك قد يختلف توفر الصوت العربي حسب إعدادات الجهاز.</p>
+ <div id="dialogue" aria-live="polite"></div>
+</section>
+<section class="panel">
+ <b>حفظ الفيديو</b>
+ <p class="note">على الآيفون: افتحي مركز التحكم ← تسجيل الشاشة، ثم شغّلي الحركة والحوار. أوقفي التسجيل بعد انتهاء المشهد؛ سيُحفظ الفيديو في تطبيق الصور. التسجيل يتم من الآيفون ولا يحتاج رصيد توليد.</p>
+ <button id="fullscreen">عرض المشهد بملء الشاشة</button>
+</section>
+<footer>نسخة مجانية تجريبية تعمل في المتصفح. تحتاج اتصال إنترنت أول مرة لتحميل مكتبة Three.js من CDN. لا يوجد اشتراك أو مفتاح API. الشخصيات مبنية بأشكال ثلاثية الأبعاد أصلية وبسيطة، وليست نماذج سينمائية جاهزة.</footer>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const stage=document.querySelector('#stage');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x9bcfe5); scene.fog=new THREE.Fog(0x9bcfe5,12,26);
+const camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100); camera.position.set(0,3.1,10.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(stage.clientWidth,stage.clientHeight); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.35,0); controls.minDistance=6; controls.maxDistance=15; controls.maxPolarAngle=Math.PI/2;
+scene.add(new THREE.HemisphereLight(0xffffff,0x66805f,2.0));
+const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-4,8,6); sun.castShadow=true; scene.add(sun);
+const mat=(c,rough=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const mats={skin:mat(0xe8b18b),hair:mat(0x493024),shirt1:mat(0x5c82d6),shirt2:mat(0xe56d7b),pants:mat(0x34445d),shoe:mat(0x273448),white:mat(0xffffff),eye:mat(0x252525),ground:mat(0x72a878)};
+function sphere(parent,m,x,y,z,sx,sy,sz){let o=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function limb(parent,m,a,b,r1,r2){let A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);let o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),16),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);return o}
+function person(x,shirt,hairColor,name){
+ let root=new THREE.Group();root.position.x=x;scene.add(root);
+ const skin=mat(0xe7ad85),hair=mat(hairColor),cloth=mat(shirt),dark=mat(0x34445d),shoe=mat(0x26344a);
+ sphere(root,cloth,0,1.15,0,.43,.58,.27);
+ sphere(root,skin,0,2.05,0,.36,.43,.32);
+ sphere(root,hair,0,2.32,-.015,.37,.25,.34);
+ // fringe
+ sphere(root,hair,-.18,2.24,.27,.2,.13,.12); sphere(root,hair,.12,2.28,.28,.2,.1,.1);
+ for(let ex of [-.13,.13]){sphere(root,mats.white,ex,2.08,.286,.07,.085,.035);sphere(root,mats.eye,ex,2.08,.318,.032,.05,.018)}
+ sphere(root,skin,0,1.98,.32,.055,.04,.035);
+ // legs
+ limb(root,dark,[-.16,.72,0],[-.19,.16,0],.13,.105);limb(root,dark,[.16,.72,0],[.19,.16,0],.13,.105);
+ sphere(root,shoe,-.19,.12,.09,.16,.09,.24);sphere(root,shoe,.19,.12,.09,.16,.09,.24);
+ // arms with pivots
+ let arms=[];
+ for(let side of [-1,1]){
+  let pivot=new THREE.Group();pivot.position.set(side*.39,1.52,0);root.add(pivot);
+  limb(pivot,cloth,[0,0,0],[side*.12,-.34,0],.12,.095);
+  limb(pivot,skin,[side*.12,-.34,0],[side*.16,-.62,.02],.095,.075);
+  sphere(pivot,skin,side*.16,-.65,.02,.1,.1,.1);arms.push(pivot);
+ }
+ // smile curve
+ const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.09,1.94,.31),new THREE.Vector3(0,1.89,.35),new THREE.Vector3(.09,1.94,.31));
+ root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.012,8,false),mat(0x8b4c43)));
+ root.userData={arms,name};return root;
+}
+let p1=person(-1.05,0x5686dc,0x4b3027,'ليان'),p2=person(1.05,0xe46f7b,0x302b29,'سامي');p2.scale.setScalar(.96);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(20,64),mats.ground);floor.rotation.x=-Math.PI/2;floor.position.y=-.03;floor.receiveShadow=true;scene.add(floor);
+function tree(x,z){let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,1.1,12),mat(0x805436));trunk.position.set(x,.55,z);trunk.castShadow=true;scene.add(trunk);sphere(scene,mat(0x4b9b67),x,1.35,z,.7,.8,.7)}
+for(let x of [-5,5])for(let z of [-2,-5])tree(x,z);
+const props=new THREE.Group();scene.add(props);
+function setPlace(v){
+ while(props.children.length)props.remove(props.children[0]);
+ if(v==='classroom'){
+  scene.background=new THREE.Color(0xe5d7bb);scene.fog.color.set(0xe5d7bb);floor.material=mat(0xb88e64);
+  let board=new THREE.Mesh(new THREE.BoxGeometry(5,2.2,.15),mat(0x27634f));board.position.set(0,2.4,-4);props.add(board);
+  let desk=new THREE.Mesh(new THREE.BoxGeometry(3,.16,1),mat(0x9b6c43));desk.position.set(0,.8,-1.4);props.add(desk);
+ }else if(v==='space'){
+  scene.background=new THREE.Color(0x111a48);scene.fog.color.set(0x111a48);floor.material=mat(0x343b70);
+  for(let i=0;i<45;i++){let s=sphere(props,mat(0xffffff), (Math.random()-.5)*15,Math.random()*7+1,-4-Math.random()*8,.025,.025,.025)}
+  let planet=sphere(props,mat(0x9a77d5),-4,4,-7,1.3,1.3,1.3);
+ }else{scene.background=new THREE.Color(0x9bcfe5);scene.fog.color.set(0x9bcfe5);floor.material=mats.ground;for(let x of [-5,5])tree(x,-4)}
+}
+let running=true,mode='talk',clock=new THREE.Clock();
+function resize(){let w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+new ResizeObserver(resize).observe(stage);
+function frame(){requestAnimationFrame(frame);let t=clock.getElapsedTime();if(running){for(let [i,p] of [p1,p2].entries()){p.position.y=.035*Math.sin(t*2+i);p.rotation.y=.06*Math.sin(t+i);let a=p.userData.arms;if(mode==='wave'){a[1].rotation.z=-.9+.28*Math.sin(t*5);a[0].rotation.z=.1}else if(mode==='dance'){a[0].rotation.z=.7*Math.sin(t*5);a[1].rotation.z=-.7*Math.sin(t*5);p.rotation.z=.05*Math.sin(t*5)}else{a[0].rotation.z=.12*Math.sin(t*2);a[1].rotation.z=-.12*Math.sin(t*2);p.rotation.z=0}}}controls.update();renderer.render(scene,camera)}
+frame();
+document.querySelector('#place').addEventListener('change',e=>setPlace(e.target.value));
+document.querySelector('#mood').addEventListener('change',e=>{mode=e.target.value;running=true});
+document.querySelector('#apply').onclick=()=>{p1.userData.name=document.querySelector('#girlName').value||'ليان';p2.userData.name=document.querySelector('#boyName').value||'سامي';document.querySelector('#status').textContent='تم تحديث أسماء الشخصيات.'};
+document.querySelector('#animate').onclick=()=>{running=true;document.querySelector('#status').textContent='الحركة تعمل الآن.'};
+document.querySelector('#pause').onclick=()=>{running=false;document.querySelector('#status').textContent='تم إيقاف الحركة.'};
+function getArabicVoice(){let voices=speechSynthesis.getVoices();let ar=voices.filter(v=>/^ar/i.test(v.lang));let chosen=ar[0];return chosen||null}
+function populateVoices(){let sel=document.querySelector('#voice');let voices=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));sel.innerHTML='<option value="auto">اختيار تلقائي</option>';voices.forEach((v,i)=>{let o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});sel.dataset.voices=JSON.stringify(voices.map(v=>v.name))}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices}
+function speak(text){if(!('speechSynthesis'in window)){document.querySelector('#status').textContent='متصفحك لا يدعم النطق الصوتي.';return}
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=Number(document.querySelector('#speed').value);let voices=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));let idx=document.querySelector('#voice').value;if(idx!=='auto'&&voices[Number(idx)])u.voice=voices[Number(idx)];else if(getArabicVoice())u.voice=getArabicVoice();u.onstart=()=>document.querySelector('#status').textContent='يتم تشغيل الصوت العربي…';u.onend=()=>document.querySelector('#status').textContent='انتهى الحوار.';u.onerror=()=>document.querySelector('#status').textContent='تعذر تشغيل الصوت. جرّبي صوتًا آخر من إعدادات iPhone.';speechSynthesis.speak(u)}
+document.querySelector('#speak').onclick=()=>speak('مرحبًا! هذا استوديو الحكاية ثلاثي الأبعاد. أهلًا بك في مشهدنا التعليمي.');
+document.querySelector('#read').onclick=()=>{let s=document.querySelector('#script').value.trim();document.querySelector('#dialogue').textContent=s;speak(s)};
+document.querySelector('#stopVoice').onclick=()=>{speechSynthesis.cancel();document.querySelector('#status').textContent='تم إيقاف الصوت.'};
+document.querySelector('#fullscreen').onclick=()=>{if(stage.requestFullscreen)stage.requestFullscreen();else document.querySelector('#status').textContent='استخدمي تدوير الآيفون أفقيًا لتكبير المشهد.'};
+setPlace('garden');
+</script>
+</body></html>
